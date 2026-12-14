@@ -58,7 +58,7 @@ export const projects: Project[] = [
     description:
       "A modern responsive bus ticket booking and tracking frontend application featuring route search, advanced bus filtering, interactive seat selection, passenger details, promotional coupons, simulated payments, digital tickets with QR codes, booking management, and live bus tracking.",
     tags: ["HTML5", "CSS3", "Tailwind CSS", "Vanilla JavaScript", "LocalStorage"],
-    liveUrl: "https://timebus-web.vercel.app/",
+    liveUrl: "https://timebus-web-nine.vercel.app/",
     image: timebusImage,
     imageAlt: "TimeBus online bus ticket booking platform home page",
   },
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     description:
       "A warm, image-led website for a cafe on Taylors Road, Kilpauk, Chennai. Features a full-screen hero slider, menu, gallery, reviews, opening hours, price range, map location and a click-to-call button.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
-    liveUrl: "https://the-entrance-cafe-gray.vercel.app/",
+    liveUrl: "https://the-entrance-cafe-murex.vercel.app/",
     image: entranceCafeImage,
     imageAlt: "The Entrance Cafe website hero with the cafe building at dusk",
   },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     description:
       "A conversational AI web app with real-time AI streaming, web search, image generation, multimodal document and image analysis, voice interaction, and an autonomous AI tool execution system.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "AI"],
-    liveUrl: "https://genzai-web.vercel.app/",
+    liveUrl: "https://genz-ai-chi.vercel.app/",
     image: genzAiImage,
     imageAlt: "GENZ-AI conversational AI workspace landing page",
   },
@@ -148,7 +148,7 @@ export const projects: Project[] = [
     description:
       "A dark, editorial-style website for a tattoo studio in Aminjikarai, Chennai. Features bold typography, a work and styles showcase, reviews, location, studio hours and appointment booking.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
-    liveUrl: "https://h2o-tattoo-studio.vercel.app/",
+    liveUrl: "https://h2o-tattoo-studio-eosin.vercel.app/",
     image: h2oTattooImage,
     imageAlt: "H2O Tattoo Studio website with bold editorial typography",
   },
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     description:
       "An elegant photography studio website for baby, themed and family photography in Krishnarajapuram, Bengaluru. Features a gallery showcase, testimonials, services, studio tour, location and a session booking flow, with floating WhatsApp, Instagram and call buttons.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
-    liveUrl: "https://rare-moments-photography.vercel.app/",
+    liveUrl: "https://rare-moments-photography-six.vercel.app/",
     image: rareMomentsImage,
     imageAlt: "Rare Moments Photography studio website home page",
   },
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     description:
       "A professional dental clinic website for a Hegde Nagar, Bengaluru practice. Features a trust-focused hero, services dropdown, smile gallery, patient information, consultation booking and WhatsApp contact, in a dark green and gold theme.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
-    liveUrl: "https://bangalore-smiles-dental-care-beige.vercel.app/",
+    liveUrl: "https://bangalore-smiles-dental-care.vercel.app/",
     image: bangaloreSmilesImage,
     imageAlt: "Bangalore Smiles Dental Care clinic website in a dark green and gold theme",
   },
