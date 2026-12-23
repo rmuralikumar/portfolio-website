@@ -2,8 +2,9 @@ import { ImageResponse } from "next/og";
 
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { homeSocialImage } from "@/lib/seo";
 
-export const alt = `${site.name} - ${site.role}`;
+export const alt = homeSocialImage.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,8 +29,10 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, letterSpacing: 4, color: "#9e9ea7" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: "#10b981" }} />
-          AVAILABLE FOR PROJECTS
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 9, backgroundColor: "#ffffff", color: "#000000", fontWeight: 900, letterSpacing: 0 }}>
+            {site.brand[0]}
+          </div>
+          PORTFOLIO
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

@@ -9,9 +9,10 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type MouseEvent,
 } from "react";
 
-import { projectCategories, projectHost, projects, type Project, type ProjectCategory } from "@/data/projects";
+import { projectCategories, projectHost, projectPath, projects, type Project, type ProjectCategory } from "@/data/projects";
 
 import ProjectDetail from "./ProjectDetail";
 
@@ -72,7 +73,7 @@ const filters: Filter[] = ["all", ...projectCategories.map((category) => categor
 const countFor = (filter: Filter) =>
   filter === "all" ? projects.length : projects.filter((project) => project.category === filter).length;
 
-export default function ProjectShowcase() {
+export default function ProjectShowcase({ caseStudySlugs }: { caseStudySlugs: string[] }) {
   const urlSlug = useSyncExternalStore(subscribeToUrl, slugFromUrl, () => null);
   const selected = useMemo(() => projects.find((project) => project.slug === urlSlug) ?? null, [urlSlug]);
 
@@ -88,7 +89,7 @@ export default function ProjectShowcase() {
   // outside the filter falls back to the full list.
   const navList = selected && visibleProjects.includes(selected) ? visibleProjects : projects;
 
-  const cardButtons = useRef(new Map<string, HTMLButtonElement>());
+  const cardButtons = useRef(new Map<string, HTMLElement>());
   const titleRef = useRef<HTMLHeadingElement>(null);
   const previousSlug = useRef<string | null>(null);
   // What should get focus after the next project change: set by the action that caused it
@@ -168,6 +169,7 @@ export default function ProjectShowcase() {
   }, [isOpen]);
 
   const index = selected ? navList.indexOf(selected) : -1;
+  const getCaseStudyHref = (slug: string) => caseStudySlugs.includes(slug) ? projectPath(slug) : undefined;
 
   return (
     <>
@@ -200,6 +202,7 @@ export default function ProjectShowcase() {
           <ProjectDetail
             key="detail"
             project={selected}
+            caseStudyHref={getCaseStudyHref(selected.slug)}
             position={index + 1}
             total={navList.length}
             previous={index > 0 ? navList[index - 1] : null}
@@ -214,6 +217,7 @@ export default function ProjectShowcase() {
               <ProjectCard
                 key={project.slug}
                 project={project}
+                caseStudyHref={getCaseStudyHref(project.slug)}
                 animate={animateCards}
                 delay={(position % 3) * 90}
                 buttonRef={(element) => {
@@ -234,15 +238,23 @@ type ProjectCardProps = {
   project: Project;
   animate: boolean;
   delay: number;
-  buttonRef: (element: HTMLButtonElement | null) => void;
+  buttonRef: (element: HTMLElement | null) => void;
+  caseStudyHref?: string;
   onOpen: () => void;
 };
 
-function ProjectCard({ project, animate, delay, buttonRef, onOpen }: ProjectCardProps) {
+function ProjectCard({ project, animate, delay, buttonRef, caseStudyHref, onOpen }: ProjectCardProps) {
   const extraTags = project.tags.length - MAX_CARD_TAGS;
+  const label = `View ${project.name} project details`;
+  const openInShowcase = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onOpen();
+  };
 
   return (
     <article
+      id={project.slug}
       className={`project-card${animate ? " is-entering" : ""}`}
       style={animate ? ({ "--enter-delay": `${delay}ms` } as CSSProperties) : undefined}
     >
@@ -257,9 +269,9 @@ function ProjectCard({ project, animate, delay, buttonRef, onOpen }: ProjectCard
           <div className="project-card-shot">
             <Image
               src={project.image}
-              alt=""
+              alt={project.imageAlt}
               fill
-              sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1024px) 45vw, 360px"
+              sizes="(max-width: 640px) calc(100vw - 60px), (max-width: 1024px) 45vw, (max-width: 1280px) 29vw, 366px"
               placeholder="blur"
               className="project-card-img"
             />
@@ -275,15 +287,15 @@ function ProjectCard({ project, animate, delay, buttonRef, onOpen }: ProjectCard
           <span>{project.year}</span>
         </p>
         <h3 className="project-card-title">
-          <button
-            ref={buttonRef}
-            type="button"
-            className="project-card-open"
-            aria-label={`View ${project.name} project details`}
-            onClick={onOpen}
-          >
-            {project.name}
-          </button>
+          {caseStudyHref ? (
+            <a ref={buttonRef} href={caseStudyHref} className="project-card-open" aria-label={label} onClick={openInShowcase}>
+              {project.name}
+            </a>
+          ) : (
+            <button ref={buttonRef} type="button" className="project-card-open" aria-label={label} onClick={onOpen}>
+              {project.name}
+            </button>
+          )}
         </h3>
         <p className="project-card-summary">{project.summary}</p>
         <ul className="project-card-tags" aria-label="Technologies">

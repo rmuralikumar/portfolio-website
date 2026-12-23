@@ -16,7 +16,7 @@ import magnificoImage from "@/assets/projects/magnifico.png";
 export type ProjectCategory = "web-app" | "website" | "wordpress";
 
 export type Project = {
-  /** URL-safe id, used in `?project=<slug>` deep links */
+  /** URL-safe id used by the showcase and project detail routes. */
   slug: string;
   name: string;
   type: string;
@@ -29,6 +29,7 @@ export type Project = {
   tags: string[];
   /** Public demo. Leave out when the project is not publicly hosted. */
   liveUrl?: string;
+  repositoryUrl?: string;
   image: StaticImageData;
   imageAlt: string;
   featured?: boolean;
@@ -54,11 +55,12 @@ export const projects: Project[] = [
     category: "web-app",
     year: "2026",
     status: "Completed",
-    summary: "Bus ticket booking with route search, seat selection, QR tickets and live tracking.",
+    summary: "Bus booking prototype with route search, seat selection, QR tickets and simulated tracking.",
     description:
-      "A modern responsive bus ticket booking and tracking frontend application featuring route search, advanced bus filtering, interactive seat selection, passenger details, promotional coupons, simulated payments, digital tickets with QR codes, booking management, and live bus tracking.",
-    tags: ["HTML5", "CSS3", "Tailwind CSS", "Vanilla JavaScript", "LocalStorage"],
+      "A responsive bus booking frontend that takes passengers from route search and seat selection to a simulated checkout. It generates QR tickets and lets visitors review bookings and try a bus tracking simulation.",
+    tags: ["HTML5", "CSS3", "Tailwind CSS", "Vanilla JavaScript", "localStorage"],
     liveUrl: "https://timebus-web-nine.vercel.app/",
+    repositoryUrl: "https://github.com/rmuralikumar/timebus-web",
     image: timebusImage,
     imageAlt: "TimeBus online bus ticket booking platform home page",
   },
@@ -71,7 +73,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Image-led cafe website with a hero slider, menu, gallery, reviews and click-to-call.",
     description:
-      "A warm, image-led website for a cafe on Taylors Road, Kilpauk, Chennai. Features a full-screen hero slider, menu, gallery, reviews, opening hours, price range, map location and a click-to-call button.",
+      "An image-led website for a cafe in Kilpauk, Chennai. Visitors can browse the menu and gallery, check opening hours and price range, then find directions or call from the site.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
     liveUrl: "https://the-entrance-cafe-murex.vercel.app/",
     image: entranceCafeImage,
@@ -86,9 +88,10 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "AI chat app with real-time streaming, web search, image generation and voice.",
     description:
-      "A conversational AI web app with real-time AI streaming, web search, image generation, multimodal document and image analysis, voice interaction, and an autonomous AI tool execution system.",
+      "A conversational AI workspace with streamed chat responses, web search, image generation, document and image analysis, and voice interaction in one interface.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "AI"],
     liveUrl: "https://genz-ai-chi.vercel.app/",
+    repositoryUrl: "https://github.com/rmuralikumar/genz-ai",
     image: genzAiImage,
     imageAlt: "GENZ-AI conversational AI workspace landing page",
   },
@@ -101,9 +104,9 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Movie discovery and ticket booking with TMDB listings, showtimes and seat holds.",
     description:
-      "A cinematic movie discovery and ticket booking platform with TMDB-powered listings, language, genre and format filters, cinema showtimes, interactive seat selection with a timed hold, Google sign-in, and booking history.",
+      "A movie booking app that combines TMDB-powered discovery with cinema showtimes and interactive seat selection. Users can filter listings, hold seats while booking, and review their booking history after Google sign-in.",
     tags: ["Next.js", "React", "TMDB API", "Google Sign-In", "Responsive UI"],
-    liveUrl: "https://showara-web.vercel.app/",
+    repositoryUrl: "https://github.com/rmuralikumar/showara-web",
     image: showaraImage,
     imageAlt: "Showara movie ticket booking platform with featured film listings",
   },
@@ -116,9 +119,9 @@ export const projects: Project[] = [
     status: "Concept / Preview",
     summary: "Website concept for a London cafe with ordering calls to action and review ratings.",
     description:
-      "A website concept for a family-run cafe in Battersea, London. Features a playful awning-style header, menu and services dropdowns, photo collage hero, online ordering and delivery calls to action, and Google and Tripadvisor ratings.",
+      "A website concept for a family-run cafe in Battersea, London. Its awning-style header and photo collage introduce the cafe, while menu navigation and delivery calls to action help visitors explore ordering options.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
-    liveUrl: "https://cafeparisienneuk.vercel.app",
+    liveUrl: "https://cafeparisienneuk.vercel.app/",
     image: cafeParisienneImage,
     imageAlt: "Cafe Parisienne website concept with an awning-style header and photo collage",
   },
@@ -131,7 +134,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "High-energy gym website with training programs, membership tiers and consultations.",
     description:
-      "A high-energy gym and fitness club website designed to showcase training programs, interactive fitness tickers, dynamic membership tiers, and visitor consultation with modern responsive layouts.",
+      "A WordPress gym website built with Elementor. Visitors can browse training programs, compare membership tiers, and find the consultation option. Fitness tickers support the club’s promotional layout.",
     tags: ["WordPress", "Elementor", "CSS3", "Jeg Elementor Kit", "Responsive Design"],
     liveUrl: "https://muralikumar-poweron.wasmer.app/",
     image: poweronImage,
@@ -146,7 +149,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Dark, editorial studio website with a work showcase, reviews and appointment booking.",
     description:
-      "A dark, editorial-style website for a tattoo studio in Aminjikarai, Chennai. Features bold typography, a work and styles showcase, reviews, location, studio hours and appointment booking.",
+      "An editorial website for a tattoo studio in Aminjikarai, Chennai. Its work and styles showcase helps visitors explore tattoo examples before checking studio hours or arranging an appointment.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
     liveUrl: "https://h2o-tattoo-studio-eosin.vercel.app/",
     image: h2oTattooImage,
@@ -161,11 +164,11 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Photography studio website with a gallery, testimonials and session booking.",
     description:
-      "An elegant photography studio website for baby, themed and family photography in Krishnarajapuram, Bengaluru. Features a gallery showcase, testimonials, services, studio tour, location and a session booking flow, with floating WhatsApp, Instagram and call buttons.",
+      "A website for a family photography studio in Krishnarajapuram, Bengaluru. Visitors can review galleries and services, take a studio tour, and book a session or contact the studio directly.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
     liveUrl: "https://rare-moments-photography-six.vercel.app/",
     image: rareMomentsImage,
-    imageAlt: "Rare Moments Photography studio website home page",
+    imageAlt: "Rare Moments Photography website homepage showcasing the studio’s work",
   },
   {
     slug: "bangalore-smiles-dental-care",
@@ -176,7 +179,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Trust-focused clinic website with services, a smile gallery and consultation booking.",
     description:
-      "A professional dental clinic website for a Hegde Nagar, Bengaluru practice. Features a trust-focused hero, services dropdown, smile gallery, patient information, consultation booking and WhatsApp contact, in a dark green and gold theme.",
+      "A dental practice website for Hegde Nagar, Bengaluru. The design organizes services, patient information and a smile gallery around consultation booking and WhatsApp contact.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive Design"],
     liveUrl: "https://bangalore-smiles-dental-care.vercel.app/",
     image: bangaloreSmilesImage,
@@ -191,7 +194,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Digital studio website built on modular typography and precise responsive layouts.",
     description:
-      "Gridform Studio is a responsive digital studio website focused on web design, brand systems, and digital products. Designed and built with a strong emphasis on clean structure, modular typography, and responsive layout fidelity.",
+      "A responsive WordPress website presenting Gridform Studio’s work in web design, brand systems and digital products. The frontend uses modular typography and grid-based layouts to structure the studio’s offering.",
     tags: ["HTML5", "CSS3", "JavaScript", "WordPress", "Responsive Design"],
     image: gridformImage,
     imageAlt: "Gridform Studio website with the headline about sites that hold their shape",
@@ -206,7 +209,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "Creative agency website with custom Elementor layouts and a clear content hierarchy.",
     description:
-      "A creative design agency website focused on presenting services, visual content, and conversion-oriented sections through a modern WordPress interface. Features custom layouts, organized content hierarchy, and Elementor integration.",
+      "A WordPress website that presents a creative agency’s services and visual work. Custom Elementor layouts, theme adjustments and CSS establish a clear hierarchy for the agency’s content.",
     tags: ["WordPress", "Elementor", "Theme Customization", "CSS3"],
     image: graficImage,
     imageAlt: "Grafic creative agency WordPress website hero",
@@ -220,7 +223,7 @@ export const projects: Project[] = [
     status: "Completed",
     summary: "SaaS landing page presenting product features, integrations and social proof.",
     description:
-      "A SaaS-style project management and team collaboration landing page designed to present product features, integrations, and social proof through a responsive interface with crisp visual elements and accessible UI components.",
+      "A responsive product landing page for a team collaboration and project management concept. Its HTML, CSS and JavaScript frontend organizes product features, integrations and social proof into distinct sections.",
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Layouts"],
     image: magnificoImage,
     imageAlt: "Magnifico team collaboration SaaS landing page",
@@ -235,4 +238,8 @@ export function projectHost(project: Project): string {
   } catch {
     return project.name;
   }
+}
+
+export function projectPath(slug: string) {
+  return `/projects/${slug}`;
 }

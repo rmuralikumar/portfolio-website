@@ -1,10 +1,14 @@
 export const site = {
   name: "Murali Kumar R",
+  alternateName: "R Murali Kumar",
+  jobTitles: ["Web Developer", "Frontend Developer", "WordPress Developer"],
   brand: "MURALI",
   role: "Web Developer & WordPress Developer",
-  url: "https://rmuralikumar.vercel.app",
+  url: "https://rmuralikumar.vercel.app/",
   description:
-    "Murali Kumar R is a Web Developer & WordPress Developer building fast, responsive Next.js web apps and custom WordPress websites.",
+    "Explore Murali Kumar R's official portfolio. Web and WordPress Developer skilled in Next.js, React, TypeScript and Elementor. Discover projects and skills.",
+  profileDescription:
+    "I’m Murali Kumar R (R Murali Kumar), a frontend developer building responsive Next.js apps and custom WordPress websites.",
   email: "muralicodex@gmail.com",
   // Opens a Gmail compose window addressed to Murali
   emailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=muralicodex@gmail.com",

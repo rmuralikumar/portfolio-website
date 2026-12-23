@@ -1,4 +1,5 @@
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
+import { caseStudySlugs } from "@/data/project-case-studies";
 
 export default function Projects() {
   return (
@@ -12,7 +13,7 @@ export default function Projects() {
           <div className="section-divider" />
         </div>
 
-        <ProjectShowcase />
+        <ProjectShowcase caseStudySlugs={caseStudySlugs} />
       </div>
     </section>
   );

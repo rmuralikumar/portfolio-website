@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const PENDING = ".reveal-on-scroll:not([data-revealed])";
+const UNWATCHED = ".reveal-on-scroll:not([data-revealed]):not([data-reveal-pending])";
 
 /**
  * Fades in every `.reveal-on-scroll` element the first time it scrolls into view.
@@ -14,8 +14,11 @@ const PENDING = ".reveal-on-scroll:not([data-revealed])";
  */
 export default function RevealOnScroll() {
   useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timers = new Set<number>();
     const reveal = (element: HTMLElement) => {
+      delete element.dataset.revealPending;
       element.dataset.revealed = "";
     };
 
@@ -37,29 +40,44 @@ export default function RevealOnScroll() {
           }
         });
       },
-      // Trigger once the element's top passes 88% of the viewport height. A ratio threshold would
-      // never fire for elements taller than the viewport (like the project grid on phones).
       { threshold: 0, rootMargin: "0px 0px -12% 0px" },
     );
 
-    const watch = (root: ParentNode) =>
-      root.querySelectorAll<HTMLElement>(PENDING).forEach((element) => observer.observe(element));
+    const watch = (elements: Iterable<HTMLElement>) => {
+      const viewportHeight = window.innerHeight;
+      // Read layout before changing attributes that affect styles.
+      const pending = Array.from(elements, (element) => ({
+        element,
+        belowViewport: element.getBoundingClientRect().top >= viewportHeight,
+      }));
+      for (const { element, belowViewport } of pending) {
+        if (belowViewport) {
+          element.dataset.revealPending = "";
+          observer.observe(element);
+        } else {
+          reveal(element);
+        }
+      }
+    };
 
-    watch(document);
+    watch(document.querySelectorAll<HTMLElement>(UNWATCHED));
 
     const mutations = new MutationObserver((records) => {
-      records.forEach((record) =>
-        record.addedNodes.forEach((node) => {
-          if (!(node instanceof HTMLElement)) return;
-          if (node.matches(PENDING)) observer.observe(node);
-          watch(node);
-        }),
-      );
+      const added = new Set<HTMLElement>();
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof HTMLElement)) continue;
+          if (node.matches(UNWATCHED)) added.add(node);
+          node.querySelectorAll<HTMLElement>(UNWATCHED).forEach((element) => added.add(element));
+        }
+      }
+      if (added.size) watch(added);
     });
     mutations.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
+      document.querySelectorAll<HTMLElement>("[data-reveal-pending]").forEach(reveal);
       mutations.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
     };

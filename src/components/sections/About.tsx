@@ -16,13 +16,13 @@ export default function About() {
         <div className="summary-card reveal-on-scroll">
           <div className="summary-badge">PROFESSIONAL SUMMARY</div>
           <p className="summary-text">
-            Web Developer and WordPress Developer with hands-on experience building responsive, user-friendly websites
+            {site.name} is a Web Developer and WordPress Developer with hands-on experience building responsive websites
             and web apps using <strong>Next.js</strong>, <strong>React</strong>, <strong>TypeScript</strong>, semantic{" "}
             <strong>HTML5</strong>, modern <strong>CSS3</strong> (Flexbox, Grid, custom properties),{" "}
             <strong>JavaScript</strong>, <strong>WordPress</strong>, and <strong>Elementor</strong>. Skilled in the
             full WordPress workflow: CMS setup and architecture, theme customization, child themes, plugin
             configuration, custom CSS styling, and building pixel-accurate layouts with <strong>Elementor</strong>.
-            Delivered {projects.length} web and WordPress projects, including bus and movie ticket booking platforms,
+            This portfolio features {projects.length} web and WordPress projects, including bus and movie ticket booking platforms,
             a conversational AI web app, websites for cafes, a dental clinic, a tattoo studio, a photography studio and
             a gym, and digital studio, agency and SaaS landing pages. Proficient in{" "}
             <strong>layout troubleshooting</strong> and <strong>cross-browser debugging</strong>. Applies{" "}

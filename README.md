@@ -10,13 +10,14 @@ all content lives in typed data files, and the contact form sends email over SMT
 
 - **Selected Projects**: category filter (All, Web Apps, Websites, WordPress), project cards with
   live-site links, and an in-place detail view with shareable links (`/?project=<slug>`), browser
-  Back/Esc support and Previous/Next navigation. Projects can show an optional demo video.
+  Back/Esc support and Previous/Next navigation. Selected projects also have standalone case studies at
+  `/projects/<slug>`. Projects can show an optional demo video.
 - **Contact form**: shared client/server validation, honeypot, timing and rate-limit checks, and
   Cloudflare Turnstile verified on the server. Turnstile only loads when the form is near the viewport.
 - **Performance**: static prerendering, self-hosted fonts (`next/font`), optimized responsive images
   (`next/image`, WebP with blur placeholders), lazy third-party scripts.
-- **SEO**: metadata, canonical URL, generated Open Graph image, JSON-LD (Person, WebSite, projects),
-  `sitemap.xml` and `robots.txt`.
+- **SEO**: page-specific canonicals and social cards, connected Person and project JSON-LD, and
+  native robots and sitemap routes. See [the SEO audit and Search Console setup](SEO-AUDIT.md).
 - **Accessibility**: WCAG 2.2 AA checked: keyboard support everywhere, visible focus, skip link,
   focus-trapped mobile menu, AA colour contrast, 44px touch targets, reduced-motion support.
 
@@ -49,6 +50,7 @@ See [.env.example](.env.example). Set the same names in Vercel (Production and P
 | `TURNSTILE_SITE_KEY`   | Public Turnstile key, embedded at build time          |
 | `TURNSTILE_SECRET_KEY` | Server-side Turnstile verification                    |
 | `ALLOWED_HOSTNAMES`    | Optional extra domains for the Turnstile hostname check |
+| `GOOGLE_SITE_VERIFICATION` | Optional HTML tag content for Search Console (Production only) |
 
 ## Editing content
 

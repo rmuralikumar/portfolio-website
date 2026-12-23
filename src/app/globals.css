@@ -1258,7 +1258,7 @@ main:focus {
   color: #ffffff;
 }
 
-/* The title button stretches over the whole card, so the card is one big click target */
+/* Stretch the title control across the card. */
 .project-card-open {
   font: inherit;
   color: inherit;
@@ -1489,8 +1489,32 @@ main:focus {
 
 .project-detail-footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
   margin-top: 28px;
+}
+
+main.project-case-study {
+  padding-top: calc(var(--header-height) + 48px);
+}
+
+.project-case-study .nakula-project-title {
+  overflow-wrap: anywhere;
+}
+
+.project-case-study article > section {
+  max-width: 75ch;
+  color: var(--text-secondary);
+}
+
+.project-case-study article > section ul {
+  list-style: disc;
+  padding-inline-start: 1.3em;
+}
+
+.project-case-study article > section li + li {
+  margin-top: 0.5em;
 }
 
 .nakula-project-block {
@@ -2439,22 +2463,21 @@ main:focus {
    15. Scroll Reveal Classes
    -------------------------------------------------------------------------- */
 .reveal-on-scroll {
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll[data-reveal-pending]:not(:focus-within) {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
-.reveal-on-scroll[data-revealed] {
-  opacity: 1;
-  transform: translateY(0);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .nakula-hero-header {
+    animation: hero-arrival 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
 
-/* Without JavaScript nothing would reveal the content, so show it straight away */
-@media (scripting: none) {
-  .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
+  @keyframes hero-arrival {
+    from { transform: translateY(24px); }
   }
 }
 

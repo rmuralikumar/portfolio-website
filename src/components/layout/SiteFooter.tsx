@@ -4,13 +4,13 @@ import CurrentYear from "./CurrentYear";
 
 const BUILD_YEAR = new Date().getFullYear();
 
-export default function SiteFooter() {
+export default function SiteFooter({ homePath = "" }: { homePath?: string }) {
   return (
     <footer className="site-footer">
       <div className="container footer-container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#hero" className="brand-logo" aria-label={`${site.name} - Home`}>
+            <a href={`${homePath}#hero`} className="brand-logo" aria-label={`${site.name} - Home`}>
               <span className="brand-title">
                 {site.brand}
                 <span className="brand-reg">®</span>
@@ -23,7 +23,7 @@ export default function SiteFooter() {
             <ul className="footer-links">
               {footerNav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
+                  <a href={`${homePath}${item.href}`}>{item.label}</a>
                 </li>
               ))}
             </ul>

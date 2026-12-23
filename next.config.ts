@@ -13,10 +13,14 @@ const securityHeaders = [
   },
 ];
 
+// Keep preview URLs out of search while allowing crawlers to read the directive.
+const previewHeaders =
+  process.env.VERCEL_ENV === "preview" ? [{ key: "X-Robots-Tag", value: "noindex" }] : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: [...securityHeaders, ...previewHeaders] }];
   },
 };
 

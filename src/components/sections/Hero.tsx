@@ -2,19 +2,16 @@ import { site } from "@/data/site";
 
 export default function Hero() {
   return (
-    <section className="hero-section" id="hero">
+    <section className="hero-section" id="hero" aria-labelledby="hero-heading">
       <div className="container">
-        <div className="nakula-hero-header reveal-on-scroll">
+        <div className="nakula-hero-header">
           <div className="nakula-title-col">
-            <h1 className="nakula-huge-title">
-              {site.brand}
-              <span className="sr-only"> - {site.name}, {site.role}</span>
+            <h1 className="nakula-huge-title" id="hero-heading">
+              <span aria-hidden="true">{site.brand}</span>
+              <span className="sr-only">{site.name}</span>
             </h1>
             <p className="nakula-hero-role-headline">{site.role}</p>
-            <p className="nakula-hero-subtitle">
-              I build responsive, high-performance websites and custom WordPress experiences with clean interfaces,
-              modern frontend technologies, and a focus on usability.
-            </p>
+            <p className="nakula-hero-subtitle">{site.profileDescription}</p>
 
             <div className="hero-cta-group">
               <a href="#projects" className="btn btn-primary hero-btn">

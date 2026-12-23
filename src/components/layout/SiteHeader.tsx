@@ -57,7 +57,7 @@ function useActiveSection(sectionIds: string[]) {
 
 const SPY_SECTIONS = ["hero", "about", "skills", "projects", "services", "education", "learning", "contact"];
 
-export default function SiteHeader() {
+export default function SiteHeader({ homePath = "" }: { homePath?: string }) {
   const scrolled = useSyncExternalStore(subscribeToScroll, isScrolled, () => false);
   const time = useSyncExternalStore(subscribeToClock, localTime, () => "");
   const activeSection = useActiveSection(SPY_SECTIONS);
@@ -134,7 +134,7 @@ export default function SiteHeader() {
     <>
       <header className={`site-header${scrolled ? " scrolled" : ""}`} id="site-header">
         <div className="container nav-container">
-          <a href="#hero" className="brand-logo" aria-label={`${site.name} - Home`}>
+          <a href={`${homePath}#hero`} className="brand-logo" aria-label={`${site.name} - Home`}>
             <span className="brand-title">
               {site.brand}
               <span className="brand-reg">®</span>
@@ -161,11 +161,11 @@ export default function SiteHeader() {
             <nav className="desktop-nav" aria-label="Main navigation">
               <ul className="nav-list">
                 {desktopNav.map((item) => {
-                  const isActive = activeSection === item.href.slice(1);
+                  const isActive = !homePath && activeSection === item.href.slice(1);
                   return (
                     <li key={item.href}>
                       <a
-                        href={item.href}
+                        href={`${homePath}${item.href}`}
                         className={`nav-link${isActive ? " active" : ""}`}
                         aria-current={isActive ? "location" : undefined}
                       >
@@ -177,7 +177,7 @@ export default function SiteHeader() {
               </ul>
             </nav>
 
-            <a href="#contact" className="btn-pill nav-cta">
+            <a href={`${homePath}#contact`} className="btn-pill nav-cta">
               LET&apos;S TALK
             </a>
 
@@ -230,11 +230,11 @@ export default function SiteHeader() {
           <nav className="mobile-nav" aria-label="Mobile navigation">
             <ul className="mobile-nav-list">
               {mobileNav.map((item) => {
-                const isActive = activeSection === item.href.slice(1);
+                const isActive = !homePath && activeSection === item.href.slice(1);
                 return (
                   <li key={item.href}>
                     <a
-                      href={item.href}
+                      href={`${homePath}${item.href}`}
                       className={`mobile-nav-link${isActive ? " active" : ""}`}
                       aria-current={isActive ? "location" : undefined}
                       onClick={closeMenuForNavigation}
@@ -248,7 +248,7 @@ export default function SiteHeader() {
           </nav>
 
           <div className="mobile-drawer-footer">
-            <a href="#contact" className="btn btn-primary btn-full mobile-cta" onClick={closeMenuForNavigation}>
+            <a href={`${homePath}#contact`} className="btn btn-primary btn-full mobile-cta" onClick={closeMenuForNavigation}>
               LET&apos;S TALK
             </a>
             <div className="mobile-socials">
